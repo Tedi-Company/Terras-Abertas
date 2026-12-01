@@ -333,7 +333,7 @@ minetest.register_craft({
 minetest.register_craft({
 	output = "basic_default_craftitens:clay_lump 4",
 	recipe = {
-		{"basic_default_craftitens:clay"},
+		{"clay:clay"},
 	}
 })
 

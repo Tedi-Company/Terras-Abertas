@@ -313,6 +313,7 @@ Everness:register_node('everness:hammer', {
     groups = {
         -- MCL
         tool = 1,
+        hammer = 1,
         dig_speed_class = 5
     },
     -- MCL
@@ -371,6 +372,7 @@ Everness:register_node('everness:hammer_sharp', {
     groups = {
         -- MCL
         tool = 1,
+        hammer = 1,
         dig_speed_class = 5
     },
     -- MCL
@@ -400,3 +402,19 @@ Everness:register_node('everness:hammer_sharp', {
         end
     end
 })
+
+local function register_hammer_wield_offsets()
+    if x_player_api and x_player_api.register_wield_item_offset then
+        local hammer_wield_def = {
+            pos_glb = { x = 0, y = 0, z = -2.0 },
+            rot_glb = { x = -90, y = 45, z = -90 },
+            pos_b3d = { x = 0, y = 0, z = -2.0 },
+            rot_b3d = { x = -90, y = 225, z = 90 },
+            scale = (1.33 / 0.60) * 1.15,
+        }
+        x_player_api.register_wield_item_offset("everness:hammer", hammer_wield_def)
+        x_player_api.register_wield_item_offset("everness:hammer_sharp", hammer_wield_def)
+    end
+end
+
+core.register_on_mods_loaded(register_hammer_wield_offsets)

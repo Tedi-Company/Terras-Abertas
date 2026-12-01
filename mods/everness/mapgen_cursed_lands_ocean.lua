@@ -53,7 +53,7 @@ Everness:register_biome({
 
 Everness:register_ore({
     ore_type = 'blob',
-    ore = 'default:clay',
+    ore = 'clay:clay',
     wherein = { 'everness:cursed_stone', 'everness:cursed_stone_carved' },
     clust_scarcity = 16 * 16 * 16,
     clust_size = 5,

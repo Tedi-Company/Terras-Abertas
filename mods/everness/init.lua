@@ -197,18 +197,8 @@ else
         dofile(path .. '/stairs.lua')
     end
 
-    if core.get_modpath('walls') and core.global_exists('walls') then
-        dofile(path .. '/walls.lua')
-    end
-
-    if core.get_modpath('default') or core.global_exists('default') then
-        if default.register_fence
-            and default.register_fence_rail
-            and default.register_mesepost
-        then
-            dofile(path .. '/fences.lua')
-        end
-    end
+dofile(path .. '/walls.lua')
+dofile(path .. '/fences.lua')
 
     if core.get_modpath('doors') and core.global_exists('doors') then
         dofile(path .. '/doors.lua')

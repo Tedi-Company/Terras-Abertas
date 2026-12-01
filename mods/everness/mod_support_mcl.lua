@@ -89,7 +89,7 @@ mod_emu.default = {
 -- Walls
 ---
 
-if core.global_exists('mcl_walls') and mcl_walls.update_wall then
+if core.global_exists('mcl_walls') then
     local orig_update_wall = mcl_walls.update_wall
     local directions = {
         { x = 1, y = 0, z = 0 },
@@ -102,7 +102,7 @@ if core.global_exists('mcl_walls') and mcl_walls.update_wall then
         return (core.get_item_group(itemstring, "wall") == 1) or (core.get_item_group(itemstring, "solid") == 1)
     end
 
-    rawset(mcl_walls, 'update_wall', function(pos)
+    local function safe_update_wall(pos)
         pos = vector.new(pos)
         local thisnode = core.get_node(pos)
         if core.get_item_group(thisnode.name, "wall") == 0 then
@@ -116,9 +116,9 @@ if core.global_exists('mcl_walls') and mcl_walls.update_wall then
         local itemname = colonpos and base:sub(colonpos + 1) or base
 
         -- When the wall itemname contains underscores, upstream mcl_walls incorrectly
-        -- truncates at the first underscore (e.g. everness:crystal_cobble_wall -> everness:crystal_0).
+        -- truncates at the first underscore (e.g. everness:coral_desert_cobble_wall -> everness:coral_0).
         -- Safely compute the connection bitmask and set the exact registered state.
-        if itemname:find("_") then
+        if itemname:find("_") or not orig_update_wall then
             local basename = base .. "_"
             local sum = 0
 
@@ -139,30 +139,75 @@ if core.global_exists('mcl_walls') and mcl_walls.update_wall then
                 end
             end
 
-            local target_name = basename .. sum
-            if core.registered_nodes[target_name] then
-                core.set_node(pos, { name = target_name })
-            else
-                core.log("warning", "[everness] Wall target node not registered: " .. tostring(target_name))
+            local target_name = basename .. math.floor(sum)
+            if thisnode.name ~= target_name then
+                if core.registered_nodes[target_name] then
+                    core.set_node(pos, { name = target_name })
+                else
+                    core.log("warning", "[everness] Wall target node not registered: " .. tostring(target_name))
+                end
             end
             return
         end
 
         return orig_update_wall(pos)
-    end)
-end
+    end
 
-mod_emu.walls = {
-    register = function(name, desc, tex, mat, snd)
-        mcl_walls.register_wall(name, desc, mat, tex, nil, nil, snd)
-        if core.registered_nodes[name] then
-            core.override_item(name, {
-                _mcl_baseitem = name,
-                on_construct = mcl_walls.update_wall,
-            })
+    local function safe_update_wall_global(pos)
+        for i = 1, 5 do
+            local dir = directions[i]
+            safe_update_wall({ x = pos.x + dir.x, y = pos.y + dir.y, z = pos.z + dir.z })
         end
     end
-}
+
+    rawset(mcl_walls, 'update_wall', safe_update_wall)
+
+    local function patch_mcl_wall_callbacks()
+        local function replace_in(tbl)
+            if not tbl then return end
+            for i = 1, #tbl do
+                local fn = tbl[i]
+                local info = debug.getinfo(fn, "S")
+                if info and info.source and info.source:find("mcl_walls[/\\]init%.lua") then
+                    tbl[i] = safe_update_wall_global
+                end
+            end
+        end
+        replace_in(core.registered_on_placenodes)
+        replace_in(core.registered_on_dignodes)
+    end
+
+    patch_mcl_wall_callbacks()
+    core.register_on_mods_loaded(patch_mcl_wall_callbacks)
+
+    mod_emu.walls = {
+        register = function(name, desc, tex, mat, snd)
+            mcl_walls.register_wall(name, desc, mat, tex, nil, nil, snd)
+            if core.registered_nodes[name] then
+                core.override_item(name, {
+                    _mcl_baseitem = name,
+                    on_construct = safe_update_wall,
+                })
+            end
+            for i = 0, 15 do
+                local subname = name .. "_" .. i
+                if core.registered_nodes[subname] then
+                    core.override_item(subname, { _mcl_baseitem = name })
+                end
+            end
+            if core.registered_nodes[name .. "_16"] then
+                core.override_item(name .. "_16", { _mcl_baseitem = name })
+            end
+            if core.registered_nodes[name .. "_21"] then
+                core.override_item(name .. "_21", { _mcl_baseitem = name })
+            end
+        end
+    }
+else
+    mod_emu.walls = {
+        register = function() end
+    }
+end
 
 ---
 -- Stairs and Slabs

@@ -49,7 +49,7 @@ Everness:register_biome({
 
 Everness:register_ore({
     ore_type = 'blob',
-    ore = 'default:clay',
+    ore = 'clay:clay',
     wherein = { 'everness:coral_white_sand' },
     clust_scarcity = 16 * 16 * 16,
     clust_size = 5,

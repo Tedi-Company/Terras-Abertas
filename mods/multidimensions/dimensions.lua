@@ -38,7 +38,7 @@ minetest.register_node("multidimensions:acacia_tree", {drawtype="airlike",groups
 multidimensions.register_dimension("earthlike1",{
 	ground_ores = table.copy(plants),
 	stone_ores = table.copy(ores),
-	sand_ores={["default:clay"]={chunk=2,chance=5000}},
+	sand_ores={["clay:clay"]={chunk=2,chance=5000}},
 	grass_ores={
 		["default:dirt_with_snow"]={chance=1,max_heat=20},
 	},
@@ -56,7 +56,7 @@ multidimensions.register_dimension("earthlike1",{
 multidimensions.register_dimension("earthlike2",{
 	ground_ores = table.copy(plants),
 	stone_ores = table.copy(ores),
-	sand_ores={["default:clay"]={chunk=2,chance=5000}},
+	sand_ores={["clay:clay"]={chunk=2,chance=5000}},
 	node={description="Alternative earth 2"},
 	map={spread={x=20,y=18,z=20}},
 	ground_limit=550,
@@ -116,7 +116,7 @@ multidimensions.register_dimension("savana",{
 	},
 	grass="default:dirt_with_dry_grass",
 	stone_ores = table.copy(ores),
-	sand_ores={["default:clay"]=100},
+	sand_ores={["clay:clay"]=100},
 	node={description="Savana"},
 	craft = {
 		{"default:obsidianbrick", "default:steel_ingot", "default:obsidianbrick"},

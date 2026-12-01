@@ -42,7 +42,7 @@ Everness:register_biome({
 Everness:register_decoration({
     name = 'everness:bamboo_forest_under_floors',
     deco_type = 'simple',
-    place_on = { 'default:stone' },
+    place_on = { 'ta_base:stone' },
     sidelen = 16,
     fill_ratio = 10,
     biomes = { 'everness:bamboo_forest_under' },
@@ -52,7 +52,7 @@ Everness:register_decoration({
     flags = 'all_floors,force_placement',
     decoration = {
         'everness:moss_block',
-        'default:clay'
+        'clay:clay'
     },
 })
 
@@ -154,7 +154,7 @@ Everness:register_decoration({
     deco_type = 'simple',
     place_on = {
         'everness:moss_block',
-        'default:clay'
+        'clay:clay'
     },
     sidelen = 16,
     noise_params = {
@@ -179,7 +179,7 @@ local function register_luminous_mushroom_decoration(offset, scale, length)
         deco_type = 'simple',
         place_on = {
             'everness:moss_block',
-            'default:clay'
+            'clay:clay'
         },
         param2 = 0,
         param2_max = 3,
@@ -212,7 +212,7 @@ local function register_glossy_mushroom_decoration(offset, scale, length)
         deco_type = 'simple',
         place_on = {
             'everness:moss_block',
-            'default:clay'
+            'clay:clay'
         },
         param2 = 0,
         param2_max = 3,
