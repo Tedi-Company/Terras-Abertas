@@ -48,6 +48,7 @@ minetest.register_alias("base:Oak_Planks", "ta_base:Oak_Planks")
 minetest.register_alias("base:white_concrete", "ta_base:white_concrete")
 minetest.register_alias("base:moss_block", "ta_base:moss_block")
 minetest.register_alias("base:craft_table", "ta_base:craft_table")
+minetest.register_alias("default:ice", "ta_base:ice")
 
 -- Aliases de folhas
 minetest.register_alias("mapgen_leaves", "ta_base:leaves")
