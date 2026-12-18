@@ -1,0 +1,28 @@
+# Visual combat damage particle feedback style.
+# mob_default: Use entity's configured effect (blood for demons/humanoids, ichor for spiders, bone dust for skeletons).
+# blood: Crimson liquid droplets for flesh-based entities.
+# smoke: PG / family-friendly soot and dust puffs.
+# ichor: Toxic yellow-green insect fluid.
+# spectral: Dark purple and cyan ethereal spirit wisps.
+# sparks: Metallic impact sparks and embers.
+# none: Completely disable damage particles for minimal performance impact.
+x_mob_damage_particles (Damage particle effect) enum mob_default mob_default,blood,smoke,ichor,spectral,sparks,none
+
+# Enable overhead health bars for mobs when damaged
+x_mob_core_enable_health_bars (Enable Mob Health Bars) bool true
+
+# Default duration in seconds before a mob health bar automatically hides
+x_mob_core_health_bar_timeout (Mob Health Bar Timeout) float 4.0 1.0 30.0
+
+# Automatically remove inactive health bar child entities on timeout instead of keeping hidden
+x_mob_core_health_bar_auto_remove (Auto-remove Inactive Health Bar Entities) bool true
+
+# Enable responsive fullscreen HUD status screen vignettes (e.g. spores, void miasma)
+x_mob_core_enable_hud_vignettes (Enable HUD Status Vignettes) bool true
+
+# Safe radius in nodes around static_spawnpoint where mobs will not spawn (0 to disable)
+x_mob_spawn_protect_radius (Safe Spawn Hub Radius) int 32 0 256
+
+# When true, mobs will not naturally target players in creative mode unless attacked first.
+x_mob_core.creative_peaceful (Creative Mode Neutrality) bool true
+
